@@ -1,0 +1,3 @@
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+01:43:37 INFO fedscpc.experiment: [ciciomt2024 s33 distilled] D=36 C=6 clients=8 bal_acc=0.717
