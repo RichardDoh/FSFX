@@ -25,7 +25,7 @@ jobs:
           OPENBLAS_NUM_THREADS: "1"
         run: |
           for D in 36 46 61; do
-            python scripts/timing_edge.py --D $D --C 8 --out timing_arm_D${D}.json
+            python fedscpc/scripts/timing_edge.py --D $D --C 8 --out timing_arm_D${D}.json
           done
 
       - uses: actions/upload-artifact@v4
