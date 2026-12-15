@@ -1,0 +1,34 @@
+{
+ "locked": {
+  "prior": "a",
+  "m": 4,
+  "method": "scpc_tau_a_m4"
+ },
+ "dev_means": {
+  "scpc_tau_a_m4": 0.9681483244992346,
+  "scpc_tau_b_m4": 0.969022118780247,
+  "scpc_tau_a_m8": 0.9712498316755315,
+  "scpc_tau_b_m8": 0.9726184064815888
+ },
+ "rule": "simplest of [('a', 4), ('b', 4), ('a', 8), ('b', 8)] within 0.005 of the best pooled dev mean",
+ "dev_files": {
+  "seed100_direct.json@ciciomt2024": "b9d621f07d5b3796735dc05ce5e6cb3efd98ea57fcd400b566cf774c7fcbaef7",
+  "seed100_distilled.json@ciciomt2024": "11228f40e16ffaaf8480cd651ccdc86ca02b03e1abb34aa641ecdab1a5ab2163",
+  "seed100_direct.json@edge_iiotset": "672594bd708dc371ba597440887233d788aed065cc71160295ac319dadd918f9",
+  "seed100_distilled.json@edge_iiotset": "e445cc5f16a07ac155f02b5c29ba04735fdbb160cecad083e976b8fde8ff18da"
+ },
+ "provenance": {
+  "python": "3.13.18",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "packages": {
+   "numpy": "2.4.6",
+   "scipy": "1.16.3",
+   "sklearn": "1.6.1",
+   "torch": "2.14.1+cu130",
+   "pandas": "2.2.3"
+  },
+  "git_commit": "d1c589d4fcebdd145b3683bc705ffd1749e52f38",
+  "time_utc": "2026-12-10T17:57:41Z",
+  "cpu_count": 2
+ }
+}

@@ -1,0 +1,18 @@
+# CICIoMT2024 Wi-Fi/MQTT training captures; loaded exactly as in FedLENS (fsfx-lle c02b_multidata.py).
+# Expected FedLENS counts: 103,600 windows, 36 features after filtering, 19 types, 6 categories.
+dataset:
+  prepared_path: data/prepared/ciciomt2024.parquet
+  n_new_types: 7
+  n_val_types: 2
+  max_windows_per_run: 1000000000
+  max_windows_per_type: 1000000000
+adapter:
+  kind: fsfx_ciciomt2024
+  raw_path: "/content/drive/MyDrive/FSFX/CIC IoMT 2024 Dataset"   # file_list.csv + *_train.pcap.csv
+  block: 200                        # (FedLENS) a run = 200 consecutive windows of one capture file
+  cap_per_type: 6000                # (FedLENS)
+  sample_seed: 0                    # fixed block sample (FedLENS re-drew it per seed)
+federation:
+  n_clients: 8                      # (FedLENS) 10 sites, 2 unseen, Dirichlet(0.5) over runs
+  n_unseen_sites: 2
+  assignment: dirichlet

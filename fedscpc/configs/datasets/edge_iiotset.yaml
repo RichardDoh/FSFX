@@ -1,0 +1,20 @@
+# Edge-IIoTset ML file; loaded exactly as in FedLENS (fsfx-lle c02b_multidata.py).
+# Expected FedLENS counts: 79,211 windows, 46 features after filtering, 15 types, 6 categories.
+# NOTE: the file is shuffled and has no capture IDs, so FedLENS's "runs" are random 50-row groups: support and
+# query are row-disjoint, NOT capture-disjoint, on this dataset. State this in every paper that uses it.
+dataset:
+  prepared_path: data/prepared/edge_iiotset.parquet
+  n_new_types: 6
+  n_val_types: 2
+  max_windows_per_run: 1000000000
+  max_windows_per_type: 1000000000
+adapter:
+  kind: fsfx_edgeiiot
+  raw_path: "/content/drive/MyDrive/FSFX/Edge-IIoTset Cyber Security Dataset/ML-EdgeIIoT-dataset.csv"
+  block: 50                         # (FedLENS)
+  cap_per_type: 6000                # (FedLENS)
+  sample_seed: 0
+federation:
+  n_clients: 8                      # (FedLENS) 10 sites, 2 unseen, Dirichlet(0.5) over runs
+  n_unseen_sites: 2
+  assignment: dirichlet

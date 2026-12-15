@@ -1,0 +1,16 @@
+# Synthetic IoT-like data with known structure; used by tests and the smoke run (no download needed).
+dataset:
+  prepared_path: data/prepared/synthetic.parquet
+  n_new_types: 4
+  n_val_types: 2
+  max_windows_per_run: 80
+adapter:
+  kind: synthetic
+  n_features: 12
+  n_categories: 5
+  types_per_attack_category: 4
+  runs_per_type: 6
+  windows_per_run: 60
+federation:
+  n_clients: 6
+  assignment: dirichlet

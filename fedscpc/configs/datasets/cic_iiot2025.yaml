@@ -1,0 +1,18 @@
+# CIC IIoT 2025 (DataSense), 10-second windows; loaded exactly as in FedLENS (fsfx-lle c02_data.py).
+# Expected FedLENS counts: 29,766 windows, 61 features after filtering, 62 types (incl. benign), 8 categories.
+dataset:
+  prepared_path: data/prepared/cic_iiot2025.parquet
+  n_new_types: 15
+  n_val_types: 4
+  max_windows_per_run: 1000000000     # no extra subsampling: FedLENS used every window
+  max_windows_per_type: 1000000000
+adapter:
+  kind: fsfx_cic_iiot2025
+  raw_path: /content/drive/MyDrive/FSFX/ciciot2025   # attack_samples_10sec.csv + benign_samples_10sec.csv (or .tar.xz)
+  window: 10sec
+  min_windows_per_type: 30          # (FedLENS)
+  benign_block_min: 3               # (FedLENS) benign capture split into 3-minute runs
+federation:
+  n_clients: 10                     # (FedLENS) 12 sites by device, 2 unseen
+  n_unseen_sites: 2
+  assignment: device

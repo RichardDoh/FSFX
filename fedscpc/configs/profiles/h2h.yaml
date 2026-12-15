@@ -1,0 +1,4 @@
+# Enables the head-to-head baselines (secondary analysis; not part of the registered A5 study)
+baselines:
+  h2h:
+    enabled: true

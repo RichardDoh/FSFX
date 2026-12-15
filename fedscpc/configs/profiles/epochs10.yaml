@@ -1,0 +1,3 @@
+# Detector training matched to FedLENS (10 local epochs per round); sensitivity analysis only
+detector:
+  local_epochs: 10

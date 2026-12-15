@@ -1,0 +1,138 @@
+# Default configuration. Dataset files in configs/datasets/ override these values.
+# Values marked (FedLENS) follow the FedLENS manuscripts (v6 and phase II); others are SCPC-specific
+# or engineering choices, documented in docs/METHODS.md.
+
+dataset:
+  name: null
+  prepared_path: null            # set by the dataset config or CLI (data/prepared/<name>.parquet)
+  benign_category: benign
+  max_windows_per_run: 400       # deterministic subsample cap per capture run (compute control)
+  max_windows_per_type: 3000
+  min_runs_new_type: 2           # a new/validation type needs >= 2 runs for run-disjoint episodes
+  corr_threshold: 0.98           # (FedLENS) drop one of any |corr| > 0.98 pair
+  n_new_types: 6                 # (FedLENS) per seed
+  n_val_types: 2                 # (FedLENS) pseudo-new validation types per seed
+  test_run_fraction: 0.25        # (FedLENS) runs held out for testing, per known type
+  val_run_fraction: 0.125        # (FedLENS) runs for detector learning-rate selection
+
+federation:
+  n_clients: 8                   # training sites
+  n_unseen_sites: 2              # (FedLENS) sites that never take part in training
+  assignment: dirichlet          # dirichlet | device
+  dirichlet_alpha: 0.5           # (FedLENS)
+  min_client_windows: 10
+
+quantile:
+  n_quantiles: 101               # (FedLENS)
+
+detector:
+  hidden: [512, 256, 128]        # (FedLENS)
+  rounds: 50                     # (FedLENS)
+  local_epochs: 2                # FedLENS used 10; reduced for Colab (set 10 to match exactly)
+  batch_size: 256
+  lr_grid: [0.001]               # direct detector: chosen on the validation runs when >1 value
+  weight_decay: 0.0
+  teacher_max_iter: 150          # (FedLENS) histogram GBDT teacher
+  feddf_samples_per_category: 300  # (FedLENS)
+  feddf_cov_reg: 0.05            # (FedLENS)
+  feddf_passes: 5                # (FedLENS)
+  logprob_clip: -12.0
+
+background:
+  n_points: 12                   # (FedLENS)
+  client_max_windows: 2000       # (FedLENS)
+
+explainer:
+  hidden: [128, 128]             # (FedLENS)
+  windows_per_type_per_client: 30  # (FedLENS)
+  rounds: 60                     # (FedLENS)
+  local_steps: 20                # (FedLENS)
+  lr: 0.001                      # (FedLENS)
+  batch_size: 64
+  target_scale: 10.0             # (FedLENS)
+
+shap:
+  m_train: 16                    # (FedLENS) antithetic permutations for training targets
+  m_ref: 64                      # (FedLENS phase II, Experiment 1) reference permutations
+  eval_batch_rows: 400000        # hybrid rows per forward pass (memory control)
+
+episodes:
+  K: [1, 5, 10]                  # (FedLENS)
+  reps: 2                        # (FedLENS phase II)
+  support_pool: 10
+  n_query_ref: 5                 # (FedLENS phase II) query windows with M_ref references per episode
+  n_synthetic: 40                # (FedLENS)
+
+fedlens:
+  sigma_grid: [0.1, 0.3, 0.6]    # (FedLENS)
+  beta_grid: [0.0, 0.5, 1.0, 2.0]  # (FedLENS)
+  lr_grid: [0.03, 0.1, 0.3]      # (FedLENS)
+  c_grid: [0.0, 0.25, 0.5, 1.0]  # (FedLENS) validation-tuned length-scale factors (x, h variants)
+  c_grid_loo: [0.125, 0.25, 0.5, 1.0, 2.0, 4.0]  # (FedLENS phase II) FedLENS-lite
+  krr_lambda: 0.1                # (FedLENS)
+  ft_steps: 20                   # (FedLENS)
+  ft_clip: 5.0                   # (FedLENS)
+  tuning_reps: 1
+
+scpc:
+  m_grid: [2, 4, 8, 16]          # probe budgets evaluated (frontier)
+  n_candidates: 256              # Shapley-kernel candidate pool for greedy A-optimal design
+  n0_cov: 20.0                   # shrinkage pseudo-count towards Sigma_0
+  n0_noise: 10.0                 # shrinkage pseudo-count for per-probe noise
+  ridge: 1.0e-6
+  val_windows_per_type: 30
+
+baselines:
+  fedshap_budgets: [8, 16, 32, 64, 128, 256, 512, default]
+  fedshap_bgB_budgets: []       # Fed-SHAP re-scored with the reference background B (revision analysis)
+  fedshap_fcm_rounds: 30         # (FedLENS) federated fuzzy c-means
+  fedshap_fcm_m: 2.0             # (FedLENS)
+  fastshap_rounds: 30            # reduced from FedLENS's explainer schedule for cost; see docs
+  fastshap_local_steps: 10
+  fastshap_coalitions: 16
+  fastshap_lr: 0.001
+  h2h:                           # head-to-head with published estimators (off in the registered study)
+    enabled: false
+    estimators: [kernelshap, leverageshap, oddshap]
+    budgets: [10, 18, "D+2"]     # game evaluations per alert; SCPC m=4 -> 10, m=8 -> 18
+    shapleig_budgets: ["D+2"]    # ShaplEIG needs > D+1; "2D+2" is far slower (tens of seconds per alert)
+    cv_budgets: [10, 18]
+    selective_budgets: [10, 18]
+
+a6:                              # amendment A6 (off in the registered A5 study); see PREREGISTRATION_A6.md
+  enabled: false
+  K: 5
+  fit_pairs: 1028                # paired coalitions S ~ mu used for estimation (anytime / KernelSHAP / switching)
+  cert_pairs: 512                # independent paired coalitions used only for certification
+  z_ucb: 2.326                   # one-sided 99% normal UCB on the paired loss
+  anytime_pairs: [0, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]
+  schedule_pairs: [16, 16, 32, 64, 128, 256, 512]
+  targets: [0.90, 0.95]
+  certify: [zero_shot, fedlens_lite, fedlens_h, scpc_tau_a_m4, scpc0_m4, fedshap_default]
+  gap_pairs: [[scpc_tau_a_m4, fedlens_lite], [scpc_tau_a_m4, zero_shot], [scpc_tau_a_m4, fedshap_default]]
+
+end_to_end:
+  enabled: true
+  K: 5
+  known_alerts_per_type: 10
+  new_alerts_per_type: 10
+  novelty_quantile: 0.95
+
+deletion_insertion:
+  enabled: true
+  steps: 11
+  K: 5
+
+runtime:
+  device: auto                   # auto | cpu | cuda
+  torch_threads: 1
+  dtype: float32
+
+pace:                            # amendment A7 (off in A5/A6); see PREREGISTRATION_A7.md
+  enabled: false
+  space: g                       # pre-registered uncertainty space: explainer's last hidden layer
+  secondary_spaces: [x, h]       # exploratory only
+  menu: [0, 1, 2, 4, 8, 16]      # probe counts a single alert may receive
+  budgets: [1, 2, 4]             # mean probes per alert (episode-level, label-free kappa)
+  e2e_budgets: [2]
+  s_clip: [0.05, 100.0]

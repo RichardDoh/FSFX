@@ -1,0 +1,5 @@
+# Reduced-cost profile for a first full pass on a standard Colab runtime (2 CPUs / T4).
+# Report results only from the default configuration unless the reduction is stated in the paper.
+detector: {rounds: 30, local_epochs: 1}
+explainer: {rounds: 40}
+baselines: {fastshap_rounds: 20, fastshap_local_steps: 10}

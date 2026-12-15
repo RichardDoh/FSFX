@@ -1,0 +1,15 @@
+# Amendment A6 (PREREGISTRATION_A6.md): fresh seeds 30-34, K = 5, A5 lock (prior a, m = 4).
+# Only what A6 needs is computed; the stronger reference (256 permutations) is part of the amendment.
+a6:
+  enabled: true
+episodes:
+  K: [5]
+shap:
+  m_ref: 256
+baselines:
+  fedshap_budgets: [default]
+  fedshap_bgB_budgets: []
+  h2h:
+    enabled: false
+deletion_insertion:
+  enabled: false

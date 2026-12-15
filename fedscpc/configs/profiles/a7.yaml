@@ -1,0 +1,13 @@
+# Amendment A7 (PREREGISTRATION_A7.md): PACE on fresh seeds 40-44, A5 lock unchanged.
+# Only what A7 needs is computed. 10 query windows per episode so the adaptive rule has alerts to allocate across.
+pace:
+  enabled: true
+episodes:
+  n_query_ref: 10
+baselines:
+  fedshap_budgets: [default]
+  fedshap_bgB_budgets: []
+  h2h:
+    enabled: false
+deletion_insertion:
+  enabled: false

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "fedscpc: Shapley-Consistent Posterior Correction for few-shot federated explanation"
+version: 1.0.0
+date-released: 2026-12-02
+authors:
+  - family-names: Doh
+    given-names: Richard Kofi
+  - family-names: Twum
+    given-names: F.
+license: MIT

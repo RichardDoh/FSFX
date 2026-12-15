@@ -1,0 +1,7 @@
+# Revision run (secondary analyses requested by reviewers; not part of the registered A5 tests):
+# head-to-head on every dataset, Fed-SHAP with the reference background, compute-matched controls,
+# P4 on misrouted alerts, guarantee diagnostics (always recorded).
+baselines:
+  h2h:
+    enabled: true
+  fedshap_bgB_budgets: [256, default]

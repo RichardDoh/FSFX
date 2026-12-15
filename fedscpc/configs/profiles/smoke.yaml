@@ -1,0 +1,10 @@
+# Tiny settings for tests and the smoke run (minutes on a laptop CPU). NOT for reported results.
+detector: {rounds: 4, local_epochs: 1, hidden: [64, 32]}
+explainer: {rounds: 8, local_steps: 5, windows_per_type_per_client: 6}
+shap: {m_train: 4, m_ref: 8}
+episodes: {K: [1, 5], reps: 1, support_pool: 5, n_query_ref: 3, n_synthetic: 8}
+fedlens: {sigma_grid: [0.3], beta_grid: [0.0, 1.0], lr_grid: [0.1], c_grid: [0.0, 0.5]}
+scpc: {m_grid: [2, 4], n_candidates: 32, val_windows_per_type: 6}
+baselines: {fedshap_budgets: [16, default], fedshap_fcm_rounds: 3, fastshap_rounds: 2, fastshap_local_steps: 2}
+end_to_end: {known_alerts_per_type: 3, new_alerts_per_type: 3}
+background: {client_max_windows: 300}

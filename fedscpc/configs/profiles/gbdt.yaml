@@ -1,0 +1,8 @@
+# Third detector: the federated histogram GBDT deployed directly (non-neural, black box).
+# Secondary analysis requested in review; not part of the registered A5/A6 tests.
+baselines:
+  fedshap_bgB_budgets: [256, default]
+  h2h:
+    enabled: false
+deletion_insertion:
+  enabled: false
