@@ -1,0 +1,36 @@
+name: arm-timing
+
+on:
+  workflow_dispatch:
+
+jobs:
+  timing:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install numpy
+
+      - name: Record CPU details
+        run: lscpu > lscpu.txt
+
+      - name: Run timing (single thread)
+        env:
+          OMP_NUM_THREADS: "1"
+          OPENBLAS_NUM_THREADS: "1"
+        run: |
+          for D in 36 46 61; do
+            python scripts/timing_edge.py --D $D --C 8 --out timing_arm_D${D}.json
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arm-timing
+          path: |
+            timing_arm_*.json
+            lscpu.txt
